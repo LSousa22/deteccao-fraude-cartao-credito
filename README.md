@@ -32,4 +32,16 @@ As seguintes etapas foram realizadas:
 
 2. Análise inicial das 5 primeiras linhas e 20 colunas das 31 colunas existentes.
 
-3. (   ...  )
+3. Transformação logarítmica da variável "Amount" a fim de reduzir os valores baseados em uma escala muito grande e evitar problemas com o 0 já que log de 0 é inexistente.
+
+4. Separação entre conjuntos de dados e testes por meio das variáveis X e y.
+
+5. Divisão dos dados em treinamento (70%) e teste (30%), utilizando stratify=y para preservar a proporção entre as classes.
+
+6. Ajuste do scaler somente com os dados de treinamento.
+
+O conjunto de teste foi mantido com sua distribuição original, permitindo uma avaliação mais próxima das condições reais do problema.
+
+## 4. Modelagem e Comparação
+
+.........

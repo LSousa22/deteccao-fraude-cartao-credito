@@ -242,9 +242,19 @@ O segundo gráfico (Waterfall Plot) complementa o primeiro permitindo analisar c
 
 A variável V14 apresentou a maior contribuição positiva, com valor SHAP de +7.26, seguida por V4 (+2.34) e V17 (+1.65). Essas variáveis tiveram forte influência no direcionamento da previsão para a classe de fraude. Por outro lado, V13 apresentou contribuição negativa de -0.95, atuando no sentido contrário e aproximando a previsão da classe normal. A saída do modelo partiu de um valor de referência de -6.543 e chegou a 10.177 para essa observação, demonstrando como as contribuições das variáveis modificaram a previsão inicial.
 
-## 7. Diferenças em Relação ao Projeto Original da Expert
+## 7. Diferenças em Relação ao Projeto Original
 
-.                       .                        .
+O projeto desenvolvido teve como objetivo ampliar a abordagem apresentada no projeto original, explorando diferentes estratégias de modelagem, avaliação e interpretabilidade.
+
+As principais diferenças foram:
+
+- **Feature Engeenering:** Implementação apenas da variável "Amount_log" para reduzir números absurdos e facilitar o trabalho com o 0, deixando de fora as variáveis "Amount" que foi transformada e a "Amount_scaled" que estão presentes no original.
+- **Tratamento do desbalanceamento:** Aplicação e comparação da técnica Undersampling com os outros modelos. Ela foi optada por conta da facilidade da execução e o uso dos dados a risca do dataset, ao invés de usar dados estimados com o Oversampling.
+- **Ajuste do limiar de decisão:** Avaliação de diferentes limiares para observar o impacto no equilíbrio entre precisão e recall.
+- **Otimização do gráfico (importância das variáveis):** Ajustes na forma, tamanho e cor com o objetivo de facilitar a interpretação.
+- **Interpretabilidade:** utilização de gráficos SHAP (Beeswarm e Waterfall) para compreender a influência dos atributos nas previsões do modelo.
+
+Dessa forma, o projeto foi além da implementação inicial, buscando aprofundar o conteúdo inicial presente nele.
 
 ## 8. Tecnologias Utilizadas
 

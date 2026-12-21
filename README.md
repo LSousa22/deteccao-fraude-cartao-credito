@@ -299,6 +299,6 @@ jupyter notebook
 
 ### 5. Execute o projeto
 
-Com o Jupyter Notebook aberto no navegador, localize e abra o notebook principal do projeto (`deteccao_fraude.ipynb`) e execute as células em ordem.
+Com o Jupyter Notebook aberto no navegador, localize e abra o notebook principal (`deteccao_fraude.ipynb`) e execute as células em ordem.
 
 **Observação:** a base de dados é carregada diretamente de uma fonte pública do TensorFlow, portanto não é necessário baixar ou armazenar o arquivo CSV manualmente.

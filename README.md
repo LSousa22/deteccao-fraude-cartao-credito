@@ -244,17 +244,21 @@ A variável V14 apresentou a maior contribuição positiva, com valor SHAP de +7
 
 ## 7. Diferenças em Relação ao Projeto Original
 
-O projeto desenvolvido teve como objetivo ampliar a abordagem apresentada no projeto original, explorando diferentes estratégias de modelagem, avaliação e interpretabilidade.
+O projeto desenvolvido teve como objetivo ampliar a abordagem apresentada no projeto original, explorando diferentes estratégias de preparação dos dados, modelagem, avaliação e interpretabilidade.
 
 As principais diferenças foram:
 
-- **Feature Engeenering:** Implementação apenas da variável "Amount_log" para reduzir números absurdos e facilitar o trabalho com o 0, deixando de fora as variáveis "Amount" que foi transformada e a "Amount_scaled" que estão presentes no original.
-- **Tratamento do desbalanceamento:** Aplicação e comparação da técnica Undersampling com os outros modelos. Ela foi optada por conta da facilidade da execução e o uso dos dados a risca do dataset, ao invés de usar dados estimados com o Oversampling.
-- **Ajuste do limiar de decisão:** Avaliação de diferentes limiares para observar o impacto no equilíbrio entre precisão e recall.
-- **Otimização do gráfico (importância das variáveis):** Ajustes na forma, tamanho e cor com o objetivo de facilitar a interpretação.
-- **Interpretabilidade:** utilização de gráficos SHAP (Beeswarm e Waterfall) para compreender a influência dos atributos nas previsões do modelo.
+- **Feature Engineering:** Aplicação da transformação logarítmica na variável `Amount`, criando `Amount_log` para reduzir a assimetria da distribuição. A abordagem utilizada priorizou essa variável transformada, em vez de manter as representações `Amount` e `Amount_scaled` presentes no projeto original.
 
-Dessa forma, o projeto foi além da implementação inicial, buscando aprofundar o conteúdo inicial presente nele.
+- **Tratamento do desbalanceamento:** Aplicação do Undersampling, utilizando amostras para equilibrar o conjunto de treinamento. A técnica foi escolhida pela simplicidade de implementação e por permitir trabalhar com observações existentes no dataset, sem gerar exemplos estimados como no Oversampling. Também foram exploradas outras estratégias, como `class_weight` e `scale_pos_weight`.
+
+- **Ajuste do limiar de decisão:** Avaliação de diferentes limiares para observar seus efeitos sobre o equilíbrio entre precisão e recall na identificação de fraudes.
+
+- **Visualização da importância das variáveis:** Personalização do gráfico de importância das variáveis, com ajustes de formato, dimensões e cores para facilitar a leitura e interpretação.
+
+- **Interpretabilidade:** Utilização de gráficos SHAP (Beeswarm e Waterfall) para compreender tanto a influência geral das variáveis quanto suas contribuições em previsões individuais.
+
+Dessa forma, o projeto ampliou a implementação original por meio de novas experimentações e análises.
 
 ## 8. Tecnologias Utilizadas
 

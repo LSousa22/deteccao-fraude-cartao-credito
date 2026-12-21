@@ -273,20 +273,32 @@ Dessa forma, o projeto ampliou a implementação original por meio de novas expe
 
 ## 9. Como Executar
 
-Clone o repositório:
+### 1. Clone o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/LSousa22/deteccao-fraude-cartao-credito
 ```
 
-Instale as dependências:
+### 2. Acesse a pasta do projeto
+
+```bash
+cd deteccao-fraude-cartao-credito
+```
+
+### 3. Instale as dependências
 
 ```bash
 pip install pandas numpy matplotlib scikit-learn xgboost shap jupyter
 ```
 
-Inicie o Jupyter Notebook:
+### 4. Inicie o Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
+
+### 5. Execute o projeto
+
+Com o Jupyter Notebook aberto no navegador, localize e abra o notebook principal do projeto (`deteccao_fraude.ipynb`) e execute as células em ordem.
+
+**Observação:** a base de dados é carregada diretamente de uma fonte pública do TensorFlow, portanto não é necessário baixar ou armazenar o arquivo CSV manualmente.

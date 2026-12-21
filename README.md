@@ -170,13 +170,77 @@ O Random Forest também apresentou resultados competitivos, com F1-score de 0.80
 
 Os experimentos demonstraram que diferentes estratégias de tratamento do desbalanceamento e configurações dos modelos produzem resultados distintos. A escolha do melhor modelo depende do equilíbrio desejado entre a identificação de fraudes e a redução de falsos positivos.
 
-## 5. Avaliação dos Modelos por outras métricas
+## 5. Avaliação do Modelo (Logistic Regression) por outras métricas
 
-.                       .                        .              
+Além das métricas de classificação, foram utilizadas ferramentas gráficas para avaliar a capacidade de discriminação da Logistic Regression inicial, utilizada como modelo de referência (baseline): 
 
-## 6. Interpretabilidade com SHAP
+### ROC Curve
 
-.                       .                        .
+A ROC Curve analisa a relação entre a taxa de verdadeiros positivos (Recall) e a taxa de falsos positivos em diferentes limiares de decisão.
+
+**Resultado obtido:**
+
+<img width="564" alt="ROC Curve" src="https://github.com/user-attachments/assets/50f76c97-18e0-47eb-ab01-8c6655e08740" />
+
+**Análise do resultado:**
+
+Quanto mais a curva se aproxima do canto superior esquerdo, melhor a capacidade do modelo de identificar fraudes mantendo uma baixa taxa de falsos positivos.
+
+O gráfico demonstra uma boa capacidade de discriminação entre transações fraudulentas e legítimas.
+
+### AUC-ROC
+
+A AUC-ROC representa a área abaixo da curva ROC e resume a capacidade de discriminação do modelo em diferentes limiares.
+
+**Resultado obtido:** 0.9395
+
+**Análise do resultado:**
+
+O valor de aproximadamente 0.94 indica uma boa capacidade de distinguir transações fraudulentas de transações legítimas. Quanto mais próximo de 1, melhor essa capacidade. Um valor próximo de 0.5 representa um modelo aleatório incapaz de distinguir de forma eficaz as transações.
+
+### Precision-Recall Curve
+
+A Precision-Recall Curve permite analisar a relação entre precisão e recall em diferentes limiares de decisão. Essa visualização é especialmente relevante em problemas com classes muito desbalanceadas.
+
+**Resultado obtido:**
+
+<img width="566" alt="Precision-Recall Curve" src="https://github.com/user-attachments/assets/afac7cce-8609-4dc1-99c9-4ef07f662cd0" />
+
+**Análise do resultado:**
+
+O gráfico demonstra o comportamento da precisão conforme o recall aumenta. Em geral, elevar o recall pode provocar uma redução na precisão, pois o modelo passa a identificar mais fraudes, mas também pode gerar mais falsos positivos.
+
+Essa relação permite compreender o equilíbrio entre encontrar fraudes e evitar classificações incorretas de transações legítimas.
+
+## 6. Importância das Variáveis e Interpretabilidade (SHAP)
+
+### Importância das Variáveis
+
+O gráfico apresenta as dez variáveis com maior importância segundo o XGBoost, permitindo identificar quais atributos tiveram maior participação nas decisões do modelo.
+
+<img width="551" alt="Importância das dez principais variáveis" src="https://github.com/user-attachments/assets/2f17054a-bb8f-4e09-a0b0-f44ec693dfab" />
+
+**Análise do resultado:**
+
+A importância das variáveis permite identificar quais atributos foram mais utilizados pelo modelo durante o processo de classificação. Entretanto, essa medida não demonstra, isoladamente, se uma variável aumenta ou diminui a probabilidade de uma transação ser considerada fraude.
+
+### Interpretabilidade (SHAP)
+
+O gráfico em questão (Beeswarm Plot) permite avaliar quanto cada variável puxa a decisão do modelo para "fraude" com valores positivos ou para "normal" com valores negativos.
+
+<img width="865" height="499" alt="SHAP" src="https://github.com/user-attachments/assets/fbbac20b-c2df-4d72-bfc6-2c2103d3d9b1" />
+
+**Análise do resultado:**
+
+Com base no gráfico V14 é a variável mais forte de longe: Os pontos azuis/roxos estão isolados lá na direita, entre +5 e +10 empurram muito forte para fraude (1) e os pontos vermelhos/rosa ficam à esquerda do 0 empurram para normal (0). V4 funciona ao contrário: Pontos vermelhos/rosa vão para a direita aumentam a chance de fraude e os pontos azuis vão para a esquerda puxam para normal. V10, V12, V17, V3, V7 e V16 seguem uma tendência semelhante com o de V14: valores mais baixos tendem a puxar para fraude.
+
+O segundo gráfico (Waterfall Plot) complementa o primeiro permitindo analisar como cada atributo contribuiu para uma classificação específica.
+
+<img width="865" height="573" alt="SHAP 2 0" src="https://github.com/user-attachments/assets/a27e329f-4589-42c7-a399-13da1cae85b4" />
+
+**Análise do resultado:**
+
+A variável V14 apresentou a maior contribuição positiva, com valor SHAP de +7.26, seguida por V4 (+2.34) e V17 (+1.65). Essas variáveis tiveram forte influência no direcionamento da previsão para a classe de fraude. Por outro lado, V13 apresentou contribuição negativa de -0.95, atuando no sentido contrário e aproximando a previsão da classe normal. A saída do modelo partiu de um valor de referência de -6.543 e chegou a 10.177 para essa observação, demonstrando como as contribuições das variáveis modificaram a previsão inicial.
 
 ## 7. Diferenças em Relação ao Projeto Original da Expert
 
@@ -212,7 +276,3 @@ Inicie o Jupyter Notebook:
 ```bash
 jupyter notebook
 ```
-
-Abra o notebook do projeto e execute as células em sequência.
-
-**Observação:** É necessária uma conexão com a internet para carregar o conjunto de dados.
